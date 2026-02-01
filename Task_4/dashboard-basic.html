@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeTracker Pro - Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #2d2d2d;
+            border-radius: 10px;
+        }
+        .header h1 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #404040;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #888;
+            font-size: 14px;
+        }
+        .section {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #404040;
+        }
+        .section h2 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+        .site-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #333;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .site-name {
+            font-weight: bold;
+        }
+        .site-time {
+            color: #4CAF50;
+            font-family: monospace;
+        }
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #333;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .refresh-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .refresh-btn:hover {
+            background: #45a049;
+        }
+        .error {
+            color: #ff6b6b;
+            text-align: center;
+            padding: 20px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⏱️ TimeTracker Pro Dashboard</h1>
+            <p>Your productivity analytics</p>
+            <button class="refresh-btn" onclick="loadData()">🔄 Refresh</button>
+        </div>
+
+        <div id="loading" class="loading">
+            <h3>Loading...</h3>
+        </div>
+
+        <div id="error" class="error" style="display: none;">
+            <h3>Error loading data</h3>
+            <p id="errorMessage"></p>
+            <button class="refresh-btn" onclick="loadData()">Try Again</button>
+        </div>
+
+        <div id="content" style="display: none;">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTime">0h 0m</div>
+                    <div class="stat-label">Total Time Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="productivityScore">0%</div>
+                    <div class="stat-label">Productivity Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="sitesCount">0</div>
+                    <div class="stat-label">Sites Visited</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="productiveTime">0h 0m</div>
+                    <div class="stat-label">Productive Time</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📊 Category Breakdown</h2>
+                <div id="categories">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🌐 Top Websites</h2>
+                <div id="sites">
+                    <!-- Sites will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('Dashboard script starting...');
+
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, starting data load...');
+            loadData();
+        });
+
+        async function loadData() {
+            console.log('loadData() called');
+            
+            try {
+                // Show loading
+                document.getElementById('loading').style.display = 'block';
+                document.getElementById('error').style.display = 'none';
+                document.getElementById('content').style.display = 'none';
+
+                console.log('Getting data from chrome.storage...');
+                
+                // Check if chrome.storage is available
+                if (!chrome || !chrome.storage) {
+                    throw new Error('Chrome storage API not available');
+                }
+
+                const data = await chrome.storage.local.get(['dailyData', 'timeData']);
+                console.log('Storage data received:', data);
+
+                const today = new Date().toDateString();
+                console.log('Today date:', today);
+                
+                const todayData = data.dailyData && data.dailyData[today] ? data.dailyData[today] : {};
+                console.log('Today data:', todayData);
+
+                // Process data
+                const sites = Object.values(todayData);
+                console.log('Sites array:', sites);
+
+                const totalTime = sites.reduce((sum, site) => sum + (site.time || 0), 0);
+                console.log('Total time:', totalTime);
+
+                // Calculate categories
+                const categories = {
+                    'highly-productive': 0,
+                    'productive': 0,
+                    'neutral': 0,
+                    'wasteful': 0,
+                    'highly-wasteful': 0
+                };
+
+                sites.forEach(site => {
+                    if (site.category && categories.hasOwnProperty(site.category)) {
+                        categories[site.category] += site.time || 0;
+                    }
+                });
+
+                const productiveTime = categories['highly-productive'] + categories['productive'];
+                const productivityScore = totalTime > 0 ? Math.round((productiveTime / totalTime) * 100) : 0;
+
+                console.log('Calculated stats:', {
+                    totalTime,
+                    productiveTime,
+                    productivityScore,
+                    sitesCount: sites.length,
+                    categories
+                });
+
+                // Update UI
+                updateStats(totalTime, productivityScore, sites.length, productiveTime);
+                updateCategories(categories);
+                updateSites(sites);
+
+                // Show content
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+
+                console.log('Dashboard updated successfully');
+
+            } catch (error) {
+                console.error('Error in loadData:', error);
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('errorMessage').textContent = error.message;
+            }
+        }
+
+        function updateStats(totalTime, productivityScore, sitesCount, productiveTime) {
+            document.getElementById('totalTime').textContent = formatTime(totalTime);
+            document.getElementById('productivityScore').textContent = productivityScore + '%';
+            document.getElementById('sitesCount').textContent = sitesCount;
+            document.getElementById('productiveTime').textContent = formatTime(productiveTime);
+        }
+
+        function updateCategories(categories) {
+            const container = document.getElementById('categories');
+            const categoryNames = {
+                'highly-productive': '🚀 Highly Productive',
+                'productive': '✅ Productive',
+                'neutral': '⚪ Neutral',
+                'wasteful': '⚠️ Wasteful',
+                'highly-wasteful': '🚫 Highly Wasteful'
+            };
+
+            let html = '';
+            for (const [key, time] of Object.entries(categories)) {
+                if (time > 0) {
+                    html += `
+                        <div class="category-item">
+                            <span>${categoryNames[key]}</span>
+                            <span class="site-time">${formatTime(time)}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            if (html === '') {
+                html = '<div style="text-align: center; color: #666; padding: 20px;">No activity data</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function updateSites(sites) {
+            const container = document.getElementById('sites');
+            
+            if (sites.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No websites visited today</div>';
+                return;
+            }
+
+            // Sort by time
+            sites.sort((a, b) => (b.time || 0) - (a.time || 0));
+
+            let html = '';
+            sites.forEach(site => {
+                const categoryIcons = {
+                    'highly-productive': '🚀',
+                    'productive': '✅',
+                    'neutral': '⚪',
+                    'wasteful': '⚠️',
+                    'highly-wasteful': '🚫'
+                };
+
+                html += `
+                    <div class="site-item">
+                        <div>
+                            <span style="margin-right: 10px;">${categoryIcons[site.category] || '🌐'}</span>
+                            <span class="site-name">${site.domain}</span>
+                            <small style="color: #888; margin-left: 10px;">${site.visits || 0} visits</small>
+                        </div>
+                        <span class="site-time">${formatTime(site.time || 0)}</span>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function formatTime(milliseconds) {
+            if (!milliseconds || milliseconds < 0) return '0m';
+            
+            const seconds = Math.floor(milliseconds / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            
+            if (hours > 0) {
+                return hours + 'h ' + (minutes % 60) + 'm';
+            } else if (minutes > 0) {
+                return minutes + 'm';
+            } else {
+                return seconds + 's';
+            }
+        }
+
+        console.log('Dashboard script loaded');
+    </script>
+</body>
+</html>

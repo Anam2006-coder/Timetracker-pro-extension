@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeTracker Pro</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">⏱️</div>
+                <div class="logo-text">
+                    <h1>TimeTracker Pro</h1>
+                    <span class="version">v2.0</span>
+                </div>
+            </div>
+            <div class="status" id="trackingStatus">
+                <div class="status-dot active"></div>
+                <span>Active</span>
+            </div>
+        </div>
+
+        <!-- Current Session -->
+        <div class="section">
+            <h2>Current Session</h2>
+            <div class="current-site" id="currentSite">
+                <div class="site-info">
+                    <div class="site-favicon" id="siteFavicon">🌐</div>
+                    <div class="site-details">
+                        <div class="site-name" id="siteName">No active site</div>
+                        <div class="site-category neutral" id="siteCategory">
+                            <span class="category-dot"></span>
+                            <span>Neutral</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="time-display" id="currentTime">00:00</div>
+            </div>
+        </div>
+
+        <!-- Today's Overview -->
+        <div class="section">
+            <h2>Today's Overview</h2>
+            <div class="overview-grid">
+                <div class="overview-item highly-productive">
+                    <div class="overview-icon">🚀</div>
+                    <div class="overview-content">
+                        <div class="overview-value" id="highlyProductiveTime">0m</div>
+                        <div class="overview-label">Highly Productive</div>
+                    </div>
+                </div>
+                <div class="overview-item productive">
+                    <div class="overview-icon">✅</div>
+                    <div class="overview-content">
+                        <div class="overview-value" id="productiveTime">0m</div>
+                        <div class="overview-label">Productive</div>
+                    </div>
+                </div>
+                <div class="overview-item neutral">
+                    <div class="overview-icon">⚪</div>
+                    <div class="overview-content">
+                        <div class="overview-value" id="neutralTime">0m</div>
+                        <div class="overview-label">Neutral</div>
+                    </div>
+                </div>
+                <div class="overview-item wasteful">
+                    <div class="overview-icon">⚠️</div>
+                    <div class="overview-content">
+                        <div class="overview-value" id="wastefulTime">0m</div>
+                        <div class="overview-label">Wasteful</div>
+                    </div>
+                </div>
+                <div class="overview-item highly-wasteful">
+                    <div class="overview-icon">🚫</div>
+                    <div class="overview-content">
+                        <div class="overview-value" id="highlyWastefulTime">0m</div>
+                        <div class="overview-label">Highly Wasteful</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productivity Score -->
+        <div class="section">
+            <h2>Productivity Score</h2>
+            <div class="productivity-score">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-value" id="productivityScore">0%</div>
+                </div>
+                <div class="score-details">
+                    <div class="score-description" id="scoreDescription">
+                        Start browsing to see your productivity score!
+                    </div>
+                    <div class="score-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-dot productive"></span>
+                            <span id="productivePercentage">0%</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-dot wasteful"></span>
+                            <span id="wastefulPercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Sites Today -->
+        <div class="section">
+            <h2>Top Sites Today</h2>
+            <div class="top-sites" id="topSites">
+                <div class="no-data">No data available</div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="section">
+            <h2>Quick Stats</h2>
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalSites">0</div>
+                        <div class="stat-label">Sites Visited</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalTime">0h 0m</div>
+                        <div class="stat-label">Total Time</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="focusScore">0</div>
+                        <div class="stat-label">Focus Score</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button class="btn btn-primary" id="viewDashboard">
+                <span class="btn-icon">📊</span>
+                <span>View Dashboard</span>
+            </button>
+            <button class="btn btn-secondary" id="toggleTracking">
+                <span class="btn-icon">⏸️</span>
+                <span>Pause Tracking</span>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <button class="footer-btn" id="openSettings">
+                <span>⚙️</span>
+                <span>Settings</span>
+            </button>
+            <button class="footer-btn" id="exportData">
+                <span>📤</span>
+                <span>Export</span>
+            </button>
+            <button class="footer-btn" id="resetData">
+                <span>🔄</span>
+                <span>Reset</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

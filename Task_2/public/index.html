@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-container" class="login-container">
+        <div class="login-box">
+            <h1><i class="fas fa-comments"></i> Real-Time Chat</h1>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-door-open"></i>
+                    <input type="text" id="room" placeholder="Enter room name" required>
+                </div>
+                <button type="submit" class="join-btn">
+                    <i class="fas fa-sign-in-alt"></i> Join Chat
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div id="chat-container" class="chat-container hidden">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="room-info">
+                <h2 id="room-name"><i class="fas fa-hashtag"></i> Room Name</h2>
+                <span id="user-count">0 users online</span>
+            </div>
+            <button id="leave-btn" class="leave-btn">
+                <i class="fas fa-sign-out-alt"></i> Leave
+            </button>
+        </div>
+
+        <div class="chat-main">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h3><i class="fas fa-users"></i> Online Users</h3>
+                <ul id="users-list"></ul>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <!-- Messages -->
+                <div id="messages" class="messages"></div>
+                
+                <!-- Typing Indicator -->
+                <div id="typing-indicator" class="typing-indicator hidden">
+                    <span id="typing-text"></span>
+                </div>
+
+                <!-- Message Input -->
+                <div class="message-input-container">
+                    <div class="message-input">
+                        <input type="text" id="message-input" placeholder="Type your message..." autocomplete="off">
+                        <button id="send-btn" type="button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

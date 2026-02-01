@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeTracker Pro - Analytics Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">⏱️</div>
+                    <div class="logo-text">
+                        <h1>TimeTracker Pro</h1>
+                        <span class="subtitle">Analytics Dashboard</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="exportBtn">
+                        <span>📤</span>
+                        <span>Export Data</span>
+                    </button>
+                    <button class="btn btn-primary" id="settingsBtn">
+                        <span>⚙️</span>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="dashboard-nav">
+            <div class="nav-content">
+                <button class="nav-item active" data-tab="overview">
+                    <span>📊</span>
+                    <span>Overview</span>
+                </button>
+                <button class="nav-item" data-tab="daily">
+                    <span>📅</span>
+                    <span>Daily</span>
+                </button>
+                <button class="nav-item" data-tab="weekly">
+                    <span>📈</span>
+                    <span>Weekly</span>
+                </button>
+                <button class="nav-item" data-tab="sites">
+                    <span>🌐</span>
+                    <span>Websites</span>
+                </button>
+                <button class="nav-item" data-tab="productivity">
+                    <span>🎯</span>
+                    <span>Productivity</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview-tab">
+                <!-- Quick Stats -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalTimeToday">0h 0m</div>
+                            <div class="stat-label">Total Time Today</div>
+                            <div class="stat-change positive" id="timeChange">+0%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="productivityScore">0%</div>
+                            <div class="stat-label">Productivity Score</div>
+                            <div class="stat-change" id="scoreChange">+0%</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="sitesVisited">0</div>
+                            <div class="stat-label">Sites Visited</div>
+                            <div class="stat-change" id="sitesChange">+0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚀</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="productiveTime">0h 0m</div>
+                            <div class="stat-label">Productive Time</div>
+                            <div class="stat-change" id="productiveChange">+0%</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Row -->
+                <section class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Today's Activity</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active" data-period="today">Today</button>
+                                <button class="chart-btn" data-period="week">Week</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Category Breakdown</h3>
+                            <div class="chart-legend" id="categoryLegend"></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Top Sites -->
+                <section class="top-sites-section">
+                    <div class="section-header">
+                        <h3>Top Websites Today</h3>
+                        <button class="btn btn-small" id="viewAllSites">View All</button>
+                    </div>
+                    <div class="top-sites-grid" id="topSitesGrid">
+                        <!-- Dynamic content -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Daily Tab -->
+            <div class="tab-content" id="daily-tab">
+                <section class="daily-overview">
+                    <div class="date-selector">
+                        <button class="date-nav" id="prevDay">‹</button>
+                        <h2 id="selectedDate">Today</h2>
+                        <button class="date-nav" id="nextDay">›</button>
+                    </div>
+                    
+                    <div class="daily-stats">
+                        <div class="daily-stat">
+                            <div class="daily-stat-value" id="dailyTotalTime">0h 0m</div>
+                            <div class="daily-stat-label">Total Time</div>
+                        </div>
+                        <div class="daily-stat">
+                            <div class="daily-stat-value" id="dailyProductiveTime">0h 0m</div>
+                            <div class="daily-stat-label">Productive</div>
+                        </div>
+                        <div class="daily-stat">
+                            <div class="daily-stat-value" id="dailyWastefulTime">0h 0m</div>
+                            <div class="daily-stat-label">Wasteful</div>
+                        </div>
+                        <div class="daily-stat">
+                            <div class="daily-stat-value" id="dailyScore">0%</div>
+                            <div class="daily-stat-label">Score</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="hourly-breakdown">
+                    <h3>Hourly Breakdown</h3>
+                    <div class="hourly-chart">
+                        <canvas id="hourlyChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="daily-sites">
+                    <h3>Websites Visited</h3>
+                    <div class="sites-list" id="dailySitesList">
+                        <!-- Dynamic content -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Weekly Tab -->
+            <div class="tab-content" id="weekly-tab">
+                <section class="weekly-overview">
+                    <div class="week-selector">
+                        <button class="date-nav" id="prevWeek">‹</button>
+                        <h2 id="selectedWeek">This Week</h2>
+                        <button class="date-nav" id="nextWeek">›</button>
+                    </div>
+                    
+                    <div class="weekly-chart">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="weekly-summary">
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <h4>Most Productive Day</h4>
+                            <div class="summary-value" id="mostProductiveDay">-</div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Average Daily Score</h4>
+                            <div class="summary-value" id="avgDailyScore">0%</div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Total Productive Time</h4>
+                            <div class="summary-value" id="weeklyProductiveTime">0h 0m</div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Improvement</h4>
+                            <div class="summary-value" id="weeklyImprovement">+0%</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sites Tab -->
+            <div class="tab-content" id="sites-tab">
+                <section class="sites-overview">
+                    <div class="sites-header">
+                        <h2>Website Analytics</h2>
+                        <div class="sites-filters">
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="highly-productive">Highly Productive</option>
+                                <option value="productive">Productive</option>
+                                <option value="neutral">Neutral</option>
+                                <option value="wasteful">Wasteful</option>
+                                <option value="highly-wasteful">Highly Wasteful</option>
+                            </select>
+                            <select id="timeFilter">
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="all">All Time</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="sites-table-container">
+                        <table class="sites-table">
+                            <thead>
+                                <tr>
+                                    <th>Website</th>
+                                    <th>Category</th>
+                                    <th>Time Spent</th>
+                                    <th>Visits</th>
+                                    <th>Avg. Session</th>
+                                    <th>Last Visit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sitesTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Productivity Tab -->
+            <div class="tab-content" id="productivity-tab">
+                <section class="productivity-overview">
+                    <h2>Productivity Analysis</h2>
+                    
+                    <div class="productivity-metrics">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Productivity Trend</h4>
+                                <span class="metric-period">Last 7 days</span>
+                            </div>
+                            <div class="metric-chart">
+                                <canvas id="productivityTrendChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h4>Focus Sessions</h4>
+                                <span class="metric-period">Today</span>
+                            </div>
+                            <div class="focus-sessions" id="focusSessions">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="productivity-insights">
+                    <h3>Insights & Recommendations</h3>
+                    <div class="insights-list" id="insightsList">
+                        <!-- Dynamic content -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading analytics...</div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

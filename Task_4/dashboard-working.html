@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeTracker Pro - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 16px;
+            border: 1px solid #404040;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid #404040;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #4CAF50;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid #404040;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #333;
+            border-radius: 12px;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        .category-item:hover {
+            background: #3a3a3a;
+            transform: translateY(-2px);
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-icon {
+            font-size: 20px;
+        }
+
+        .category-name {
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .category-time {
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .highly-productive .category-time { color: #4CAF50; }
+        .productive .category-time { color: #8BC34A; }
+        .neutral .category-time { color: #FF9800; }
+        .wasteful .category-time { color: #FF5722; }
+        .highly-wasteful .category-time { color: #F44336; }
+
+        .sites-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .site-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #333;
+            border-radius: 12px;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        .site-item:hover {
+            background: #3a3a3a;
+            transform: translateY(-2px);
+        }
+
+        .site-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .site-icon {
+            font-size: 18px;
+            width: 32px;
+            text-align: center;
+        }
+
+        .site-details {
+            flex: 1;
+        }
+
+        .site-name {
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .site-category {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .site-stats {
+            text-align: right;
+        }
+
+        .site-time {
+            font-weight: 600;
+            color: #4CAF50;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 4px;
+        }
+
+        .site-visits {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+            font-style: italic;
+        }
+
+        .refresh-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #888;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #333;
+            border-top: 4px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⏱️ TimeTracker Pro Dashboard</h1>
+            <p>Your productivity analytics at a glance</p>
+            <button class="refresh-btn" onclick="loadDashboardData()">🔄 Refresh Data</button>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <h3>Loading your productivity data...</h3>
+        </div>
+
+        <div id="content" style="display: none;">
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="totalTime">0h 0m</div>
+                    <div class="stat-label">Total Time Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="productivityScore">0%</div>
+                    <div class="stat-label">Productivity Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌐</div>
+                    <div class="stat-value" id="sitesCount">0</div>
+                    <div class="stat-label">Sites Visited</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-value" id="productiveTime">0h 0m</div>
+                    <div class="stat-label">Productive Time</div>
+                </div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="section">
+                <h2>📊 Category Breakdown</h2>
+                <div class="category-grid" id="categoryGrid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Top Sites -->
+            <div class="section">
+                <h2>🌐 Top Websites Today</h2>
+                <div class="sites-grid" id="sitesGrid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dashboard data
+        let currentStats = null;
+
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', loadDashboardData);
+
+        // Load dashboard data (same logic as popup)
+        async function loadDashboardData() {
+            try {
+                console.log('Loading dashboard data...');
+                
+                // Show loading
+                document.getElementById('loading').style.display = 'block';
+                document.getElementById('content').style.display = 'none';
+
+                // Get data from storage (same as popup)
+                const data = await chrome.storage.local.get(['timeData', 'dailyData', 'currentTab', 'isTracking', 'startTime']);
+                console.log('Raw storage data:', data);
+                
+                // Calculate stats from storage data (same as popup)
+                const today = new Date().toDateString();
+                const todayData = data.dailyData?.[today] || {};
+                console.log('Today\'s data:', todayData);
+                
+                currentStats = {
+                    currentTab: data.currentTab,
+                    isTracking: data.isTracking !== false,
+                    startTime: data.startTime,
+                    todayStats: calculateTodayStats(todayData),
+                    totalToday: Object.values(todayData).reduce((sum, site) => sum + (site.time || 0), 0),
+                    productivityScore: calculateProductivityScore(todayData),
+                    topSites: Object.values(todayData).sort((a, b) => (b.time || 0) - (a.time || 0)).slice(0, 10)
+                };
+                
+                console.log('Calculated stats:', currentStats);
+                
+                // Update UI
+                updateDashboardUI();
+                
+                // Hide loading, show content
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                
+                console.log('Dashboard loaded successfully');
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                document.getElementById('loading').innerHTML = `
+                    <h3>Error loading data</h3>
+                    <p>${error.message}</p>
+                    <button class="refresh-btn" onclick="loadDashboardData()">Try Again</button>
+                `;
+            }
+        }
+
+        // Helper functions (same as popup)
+        function calculateTodayStats(todayData) {
+            const stats = {
+                'highly-productive': 0,
+                'productive': 0,
+                'neutral': 0,
+                'wasteful': 0,
+                'highly-wasteful': 0
+            };
+            
+            Object.values(todayData).forEach(site => {
+                if (site.category && stats.hasOwnProperty(site.category)) {
+                    stats[site.category] += site.time || 0;
+                }
+            });
+            
+            return stats;
+        }
+
+        function calculateProductivityScore(todayData) {
+            const sites = Object.values(todayData);
+            const totalTime = sites.reduce((sum, site) => sum + (site.time || 0), 0);
+            
+            if (totalTime === 0) return 0;
+            
+            const productiveTime = sites
+                .filter(site => site.category === 'highly-productive' || site.category === 'productive')
+                .reduce((sum, site) => sum + (site.time || 0), 0);
+            
+            return Math.round((productiveTime / totalTime) * 100);
+        }
+
+        // Update dashboard UI
+        function updateDashboardUI() {
+            if (!currentStats) return;
+            
+            // Update stats
+            document.getElementById('totalTime').textContent = formatTime(currentStats.totalToday);
+            document.getElementById('productivityScore').textContent = `${currentStats.productivityScore}%`;
+            document.getElementById('sitesCount').textContent = currentStats.topSites.length;
+            
+            const productiveTime = currentStats.todayStats['highly-productive'] + currentStats.todayStats['productive'];
+            document.getElementById('productiveTime').textContent = formatTime(productiveTime);
+            
+            // Update categories
+            updateCategories();
+            
+            // Update sites
+            updateSites();
+        }
+
+        function updateCategories() {
+            const container = document.getElementById('categoryGrid');
+            const categories = [
+                { key: 'highly-productive', name: 'Highly Productive', icon: '🚀' },
+                { key: 'productive', name: 'Productive', icon: '✅' },
+                { key: 'neutral', name: 'Neutral', icon: '⚪' },
+                { key: 'wasteful', name: 'Wasteful', icon: '⚠️' },
+                { key: 'highly-wasteful', name: 'Highly Wasteful', icon: '🚫' }
+            ];
+            
+            const activeCategories = categories.filter(cat => currentStats.todayStats[cat.key] > 0);
+            
+            if (activeCategories.length === 0) {
+                container.innerHTML = '<div class="no-data">No activity data available</div>';
+                return;
+            }
+            
+            container.innerHTML = activeCategories.map(cat => `
+                <div class="category-item ${cat.key}">
+                    <div class="category-info">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div class="category-name">${cat.name}</div>
+                    </div>
+                    <div class="category-time">${formatTime(currentStats.todayStats[cat.key])}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateSites() {
+            const container = document.getElementById('sitesGrid');
+            const sites = currentStats.topSites;
+            
+            if (sites.length === 0) {
+                container.innerHTML = '<div class="no-data">No websites visited today</div>';
+                return;
+            }
+            
+            container.innerHTML = sites.map(site => `
+                <div class="site-item">
+                    <div class="site-info">
+                        <div class="site-icon">${getCategoryIcon(site.category)}</div>
+                        <div class="site-details">
+                            <div class="site-name">${site.domain}</div>
+                            <div class="site-category">${formatCategory(site.category)} • ${site.type || 'Other'}</div>
+                        </div>
+                    </div>
+                    <div class="site-stats">
+                        <div class="site-time">${formatTime(site.time)}</div>
+                        <div class="site-visits">${site.visits} visits</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Utility functions
+        function formatTime(milliseconds) {
+            if (!milliseconds || milliseconds < 0) return '0m';
+            
+            const seconds = Math.floor(milliseconds / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            
+            if (hours > 0) {
+                return `${hours}h ${minutes % 60}m`;
+            } else if (minutes > 0) {
+                return `${minutes}m`;
+            } else {
+                return `${seconds}s`;
+            }
+        }
+
+        function formatCategory(category) {
+            const categoryNames = {
+                'highly-productive': 'Highly Productive',
+                'productive': 'Productive',
+                'neutral': 'Neutral',
+                'wasteful': 'Wasteful',
+                'highly-wasteful': 'Highly Wasteful'
+            };
+            return categoryNames[category] || 'Unknown';
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'highly-productive': '🚀',
+                'productive': '✅',
+                'neutral': '⚪',
+                'wasteful': '⚠️',
+                'highly-wasteful': '🚫'
+            };
+            return icons[category] || '🌐';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Storage Test</title>
+    <style>
+        body { 
+            background: #1a1a1a; 
+            color: white; 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+        }
+        pre { 
+            background: #333; 
+            padding: 15px; 
+            border-radius: 5px; 
+            overflow: auto; 
+            white-space: pre-wrap;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>TimeTracker Pro - Storage Test</h1>
+    <button onclick="testStorage()">Test Storage Access</button>
+    <div id="result"></div>
+
+    <script>
+        async function testStorage() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Testing storage access...</p>';
+            
+            try {
+                console.log('Testing chrome.storage access...');
+                
+                if (!chrome) {
+                    throw new Error('Chrome API not available');
+                }
+                
+                if (!chrome.storage) {
+                    throw new Error('Chrome storage API not available');
+                }
+                
+                console.log('Chrome storage API is available');
+                
+                const data = await chrome.storage.local.get(null); // Get all data
+                console.log('All storage data:', data);
+                
+                resultDiv.innerHTML = `
+                    <h2>✅ Storage Access Successful</h2>
+                    <h3>All Storage Data:</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                
+            } catch (error) {
+                console.error('Storage test error:', error);
+                resultDiv.innerHTML = `
+                    <h2>❌ Storage Access Failed</h2>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p>This means the extension cannot access Chrome storage.</p>
+                `;
+            }
+        }
+        
+        // Auto-run test when page loads
+        document.addEventListener('DOMContentLoaded', testStorage);
+    </script>
+</body>
+</html>

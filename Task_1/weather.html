@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App | API Integration</title>
+    <link rel="stylesheet" href="weather.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Weather Application</h1>
+
+        <div class="input-container">
+            <input type="text" id="cityInput" placeholder="Enter city name (e.g., New York, London, Tokyo)">
+            <button onclick="getWeather()">Get Weather</button>
+        </div>
+
+       
+        <div id="weatherResult" class="weather-box">
+            <!-- Weather data will appear here -->
+        </div>
+    </div>
+
+    <script src="weather.js"></script>
+</body>
+</html>

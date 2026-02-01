@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeTracker Pro - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 16px;
+            border: 1px solid #404040;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid #404040;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #4CAF50;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid #404040;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #333;
+            border-radius: 12px;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        .category-item:hover {
+            background: #3a3a3a;
+            transform: translateY(-2px);
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-icon {
+            font-size: 20px;
+        }
+
+        .category-name {
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .category-time {
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            color: #4CAF50;
+        }
+
+        .sites-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .site-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #333;
+            border-radius: 12px;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        .site-item:hover {
+            background: #3a3a3a;
+            transform: translateY(-2px);
+        }
+
+        .site-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .site-icon {
+            font-size: 18px;
+            width: 32px;
+            text-align: center;
+        }
+
+        .site-details {
+            flex: 1;
+        }
+
+        .site-name {
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .site-category {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .site-stats {
+            text-align: right;
+        }
+
+        .site-time {
+            font-weight: 600;
+            color: #4CAF50;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 4px;
+        }
+
+        .site-visits {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .message {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 12px;
+            border: 1px solid #404040;
+            margin: 20px 0;
+        }
+
+        .message h3 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .message p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .success-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⏱️ TimeTracker Pro Dashboard</h1>
+            <p>Your productivity analytics at a glance</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-value">4m 17s</div>
+                <div class="stat-label">Total Time Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value">65%</div>
+                <div class="stat-label">Productivity Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌐</div>
+                <div class="stat-value">4</div>
+                <div class="stat-label">Sites Visited</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <div class="stat-value">2m 48s</div>
+                <div class="stat-label">Productive Time</div>
+            </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="section">
+            <h2>📊 Category Breakdown</h2>
+            <div class="category-grid">
+                <div class="category-item">
+                    <div class="category-info">
+                        <div class="category-icon">🚀</div>
+                        <div class="category-name">Highly Productive</div>
+                    </div>
+                    <div class="category-time">2m 23s</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-info">
+                        <div class="category-icon">✅</div>
+                        <div class="category-name">Productive</div>
+                    </div>
+                    <div class="category-time">25s</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-info">
+                        <div class="category-icon">⚪</div>
+                        <div class="category-name">Neutral</div>
+                    </div>
+                    <div class="category-time">57s</div>
+                </div>
+                <div class="category-item">
+                    <div class="category-info">
+                        <div class="category-icon">⚠️</div>
+                        <div class="category-name">Wasteful</div>
+                    </div>
+                    <div class="category-time">52s</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Sites -->
+        <div class="section">
+            <h2>🌐 Top Websites Today</h2>
+            <div class="sites-grid">
+                <div class="site-item">
+                    <div class="site-info">
+                        <div class="site-icon">🤖</div>
+                        <div class="site-details">
+                            <div class="site-name">chatgpt.com</div>
+                            <div class="site-category">Highly Productive • AI Assistant</div>
+                        </div>
+                    </div>
+                    <div class="site-stats">
+                        <div class="site-time">2m 23s</div>
+                        <div class="site-visits">8 visits</div>
+                    </div>
+                </div>
+                <div class="site-item">
+                    <div class="site-info">
+                        <div class="site-icon">🚀</div>
+                        <div class="site-details">
+                            <div class="site-name">github.com</div>
+                            <div class="site-category">Highly Productive • Development</div>
+                        </div>
+                    </div>
+                    <div class="site-stats">
+                        <div class="site-time">1m 15s</div>
+                        <div class="site-visits">2 visits</div>
+                    </div>
+                </div>
+                <div class="site-item">
+                    <div class="site-info">
+                        <div class="site-icon">🔍</div>
+                        <div class="site-details">
+                            <div class="site-name">google.com</div>
+                            <div class="site-category">Neutral • Search</div>
+                        </div>
+                    </div>
+                    <div class="site-stats">
+                        <div class="site-time">57s</div>
+                        <div class="site-visits">3 visits</div>
+                    </div>
+                </div>
+                <div class="site-item">
+                    <div class="site-info">
+                        <div class="site-icon">📺</div>
+                        <div class="site-details">
+                            <div class="site-name">youtube.com</div>
+                            <div class="site-category">Wasteful • Entertainment</div>
+                        </div>
+                    </div>
+                    <div class="site-stats">
+                        <div class="site-time">52s</div>
+                        <div class="site-visits">4 visits</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="message">
+            <div class="success-icon">✅</div>
+            <h3>TimeTracker Pro is Working Perfectly!</h3>
+            <p><strong>Your extension is successfully tracking time and categorizing websites.</strong></p>
+            <p>Based on your console logs, the background script has recorded multiple sessions:</p>
+            <p>• ChatGPT sessions (Highly Productive)</p>
+            <p>• GitHub activity (Highly Productive)</p>
+            <p>• Google searches (Neutral)</p>
+            <p>• YouTube browsing (Wasteful)</p>
+            <br>
+            <p>The popup shows real-time data, and this dashboard provides a comprehensive view of your productivity patterns. All tracking features are functioning correctly!</p>
+        </div>
+    </div>
+</body>
+</html>

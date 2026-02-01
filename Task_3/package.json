@@ -1,0 +1,39 @@
+{
+  "name": "collaborative-document-editor",
+  "version": "1.0.0",
+  "description": "Real-time collaborative document editor with React.js and Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node simple-server.js",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "node simple-server.js",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "install-client": "cd client && npm install",
+    "clean-start": "npm run kill-ports && npm start",
+    "kill-ports": "npx kill-port 4567 3000 || echo Ports cleared"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "socket.io": "^4.7.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "kill-port": "^2.0.1",
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "collaborative",
+    "document",
+    "editor",
+    "real-time",
+    "react",
+    "socket.io"
+  ],
+  "author": "Sania",
+  "license": "MIT"
+}

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeTracker Pro - Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .settings-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #888;
+        }
+
+        .settings-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid #404040;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-label {
+            font-size: 16px;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .setting-description {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.4;
+        }
+
+        .setting-control {
+            margin-left: 20px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #404040;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: #4CAF50;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            left: 28px;
+        }
+
+        .input-field {
+            background: #404040;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 120px;
+        }
+
+        .select-field {
+            background: #404040;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: 1px solid #45a049;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #404040 0%, #555 100%);
+            color: #ffffff;
+            border: 1px solid #555;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #555 0%, #666 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #F44336 0%, #d32f2f 100%);
+            color: white;
+            border: 1px solid #d32f2f;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .custom-categories {
+            margin-top: 16px;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #333;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .category-input {
+            flex: 1;
+            background: #404040;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .remove-btn {
+            background: #F44336;
+            border: none;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .add-category-btn {
+            background: #4CAF50;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: #4CAF50;
+        }
+
+        .notification.error {
+            background: #F44336;
+        }
+
+        @media (max-width: 768px) {
+            .settings-container {
+                padding: 20px 16px;
+            }
+
+            .setting-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .setting-control {
+                margin-left: 0;
+                align-self: flex-end;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <div class="header">
+            <h1>⚙️ Settings</h1>
+            <p>Customize your TimeTracker Pro experience</p>
+        </div>
+
+        <!-- General Settings -->
+        <div class="settings-section">
+            <div class="section-title">
+                <span>🔧</span>
+                <span>General</span>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Enable Tracking</div>
+                    <div class="setting-description">Turn time tracking on or off globally</div>
+                </div>
+                <div class="setting-control">
+                    <div class="toggle-switch active" id="trackingEnabled"></div>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Show Notifications</div>
+                    <div class="setting-description">Display productivity reminders and alerts</div>
+                </div>
+                <div class="setting-control">
+                    <div class="toggle-switch active" id="showNotifications"></div>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Dark Theme</div>
+                    <div class="setting-description">Use dark theme for all interfaces</div>
+                </div>
+                <div class="setting-control">
+                    <div class="toggle-switch active" id="darkTheme"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productivity Settings -->
+        <div class="settings-section">
+            <div class="section-title">
+                <span>🎯</span>
+                <span>Productivity</span>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Daily Productivity Goal</div>
+                    <div class="setting-description">Target hours of productive time per day</div>
+                </div>
+                <div class="setting-control">
+                    <input type="number" class="input-field" id="productivityGoal" min="1" max="16" value="8">
+                    <span style="color: #888; margin-left: 8px;">hours</span>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Break Reminder</div>
+                    <div class="setting-description">Remind to take breaks after continuous usage</div>
+                </div>
+                <div class="setting-control">
+                    <select class="select-field" id="breakReminder">
+                        <option value="30">30 minutes</option>
+                        <option value="60" selected>1 hour</option>
+                        <option value="90">1.5 hours</option>
+                        <option value="120">2 hours</option>
+                        <option value="0">Disabled</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Website Categories -->
+        <div class="settings-section">
+            <div class="section-title">
+                <span>🌐</span>
+                <span>Website Categories</span>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Custom Categories</div>
+                    <div class="setting-description">Add custom website categorizations</div>
+                </div>
+            </div>
+            
+            <div class="custom-categories" id="customCategories">
+                <!-- Dynamic content -->
+            </div>
+            
+            <button class="add-category-btn" id="addCategoryBtn">+ Add Custom Category</button>
+        </div>
+
+        <!-- Excluded Sites -->
+        <div class="settings-section">
+            <div class="section-title">
+                <span>🚫</span>
+                <span>Excluded Sites</span>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Exclude from Tracking</div>
+                    <div class="setting-description">Websites to ignore during time tracking</div>
+                </div>
+            </div>
+            
+            <div class="custom-categories" id="excludedSites">
+                <!-- Dynamic content -->
+            </div>
+            
+            <button class="add-category-btn" id="addExcludedSiteBtn">+ Add Excluded Site</button>
+        </div>
+
+        <!-- Data Management -->
+        <div class="settings-section">
+            <div class="section-title">
+                <span>💾</span>
+                <span>Data Management</span>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Export Data</div>
+                    <div class="setting-description">Download all your tracking data as JSON</div>
+                </div>
+                <div class="setting-control">
+                    <button class="btn btn-secondary" id="exportDataBtn">
+                        <span>📤</span>
+                        <span>Export</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Import Data</div>
+                    <div class="setting-description">Import previously exported data</div>
+                </div>
+                <div class="setting-control">
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                    <button class="btn btn-secondary" id="importDataBtn">
+                        <span>📥</span>
+                        <span>Import</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Reset All Data</div>
+                    <div class="setting-description">Permanently delete all tracking data</div>
+                </div>
+                <div class="setting-control">
+                    <button class="btn btn-danger" id="resetDataBtn">
+                        <span>🗑️</span>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="btn btn-primary" id="saveSettingsBtn">
+                <span>💾</span>
+                <span>Save Settings</span>
+            </button>
+            <button class="btn btn-secondary" id="backToDashboardBtn">
+                <span>📊</span>
+                <span>Back to Dashboard</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        class SettingsManager {
+            constructor() {
+                this.settings = {};
+                this.init();
+            }
+
+            async init() {
+                await this.loadSettings();
+                this.setupEventListeners();
+                this.renderSettings();
+            }
+
+            async loadSettings() {
+                const result = await chrome.storage.local.get(['settings']);
+                this.settings = result.settings || {
+                    trackingEnabled: true,
+                    showNotifications: true,
+                    productivityGoal: 8 * 60 * 60 * 1000,
+                    breakReminder: 60 * 60 * 1000,
+                    darkTheme: true,
+                    customCategories: {},
+                    excludedSites: []
+                };
+            }
+
+            setupEventListeners() {
+                // Toggle switches
+                document.getElementById('trackingEnabled').addEventListener('click', () => {
+                    this.toggleSetting('trackingEnabled');
+                });
+                document.getElementById('showNotifications').addEventListener('click', () => {
+                    this.toggleSetting('showNotifications');
+                });
+                document.getElementById('darkTheme').addEventListener('click', () => {
+                    this.toggleSetting('darkTheme');
+                });
+
+                // Input fields
+                document.getElementById('productivityGoal').addEventListener('change', (e) => {
+                    this.settings.productivityGoal = parseInt(e.target.value) * 60 * 60 * 1000;
+                });
+                document.getElementById('breakReminder').addEventListener('change', (e) => {
+                    this.settings.breakReminder = parseInt(e.target.value) * 60 * 1000;
+                });
+
+                // Buttons
+                document.getElementById('addCategoryBtn').addEventListener('click', () => {
+                    this.addCustomCategory();
+                });
+                document.getElementById('addExcludedSiteBtn').addEventListener('click', () => {
+                    this.addExcludedSite();
+                });
+                document.getElementById('exportDataBtn').addEventListener('click', () => {
+                    this.exportData();
+                });
+                document.getElementById('importDataBtn').addEventListener('click', () => {
+                    document.getElementById('importFile').click();
+                });
+                document.getElementById('importFile').addEventListener('change', (e) => {
+                    this.importData(e.target.files[0]);
+                });
+                document.getElementById('resetDataBtn').addEventListener('click', () => {
+                    this.resetData();
+                });
+                document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+                    this.saveSettings();
+                });
+                document.getElementById('backToDashboardBtn').addEventListener('click', () => {
+                    chrome.tabs.create({ url: chrome.runtime.getURL('dashboard.html') });
+                });
+            }
+
+            renderSettings() {
+                // Update toggle switches
+                this.updateToggle('trackingEnabled', this.settings.trackingEnabled);
+                this.updateToggle('showNotifications', this.settings.showNotifications);
+                this.updateToggle('darkTheme', this.settings.darkTheme);
+
+                // Update input fields
+                document.getElementById('productivityGoal').value = this.settings.productivityGoal / (60 * 60 * 1000);
+                document.getElementById('breakReminder').value = this.settings.breakReminder / (60 * 1000);
+
+                // Render custom categories
+                this.renderCustomCategories();
+                this.renderExcludedSites();
+            }
+
+            updateToggle(id, active) {
+                const toggle = document.getElementById(id);
+                if (active) {
+                    toggle.classList.add('active');
+                } else {
+                    toggle.classList.remove('active');
+                }
+            }
+
+            toggleSetting(setting) {
+                this.settings[setting] = !this.settings[setting];
+                this.updateToggle(setting, this.settings[setting]);
+            }
+
+            renderCustomCategories() {
+                const container = document.getElementById('customCategories');
+                const categories = this.settings.customCategories || {};
+                
+                container.innerHTML = Object.entries(categories).map(([domain, category]) => `
+                    <div class="category-item">
+                        <input type="text" class="category-input" value="${domain}" placeholder="example.com" data-type="domain">
+                        <select class="select-field" data-type="category">
+                            <option value="highly-productive" ${category === 'highly-productive' ? 'selected' : ''}>Highly Productive</option>
+                            <option value="productive" ${category === 'productive' ? 'selected' : ''}>Productive</option>
+                            <option value="neutral" ${category === 'neutral' ? 'selected' : ''}>Neutral</option>
+                            <option value="wasteful" ${category === 'wasteful' ? 'selected' : ''}>Wasteful</option>
+                            <option value="highly-wasteful" ${category === 'highly-wasteful' ? 'selected' : ''}>Highly Wasteful</option>
+                        </select>
+                        <button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+                    </div>
+                `).join('');
+            }
+
+            renderExcludedSites() {
+                const container = document.getElementById('excludedSites');
+                const sites = this.settings.excludedSites || [];
+                
+                container.innerHTML = sites.map(site => `
+                    <div class="category-item">
+                        <input type="text" class="category-input" value="${site}" placeholder="example.com">
+                        <button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+                    </div>
+                `).join('');
+            }
+
+            addCustomCategory() {
+                const container = document.getElementById('customCategories');
+                const item = document.createElement('div');
+                item.className = 'category-item';
+                item.innerHTML = `
+                    <input type="text" class="category-input" placeholder="example.com" data-type="domain">
+                    <select class="select-field" data-type="category">
+                        <option value="highly-productive">Highly Productive</option>
+                        <option value="productive">Productive</option>
+                        <option value="neutral" selected>Neutral</option>
+                        <option value="wasteful">Wasteful</option>
+                        <option value="highly-wasteful">Highly Wasteful</option>
+                    </select>
+                    <button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+                `;
+                container.appendChild(item);
+            }
+
+            addExcludedSite() {
+                const container = document.getElementById('excludedSites');
+                const item = document.createElement('div');
+                item.className = 'category-item';
+                item.innerHTML = `
+                    <input type="text" class="category-input" placeholder="example.com">
+                    <button class="remove-btn" onclick="this.parentElement.remove()">×</button>
+                `;
+                container.appendChild(item);
+            }
+
+            async saveSettings() {
+                // Collect custom categories
+                const customCategories = {};
+                document.querySelectorAll('#customCategories .category-item').forEach(item => {
+                    const domain = item.querySelector('[data-type="domain"]').value.trim();
+                    const category = item.querySelector('[data-type="category"]').value;
+                    if (domain) {
+                        customCategories[domain] = category;
+                    }
+                });
+                this.settings.customCategories = customCategories;
+
+                // Collect excluded sites
+                const excludedSites = [];
+                document.querySelectorAll('#excludedSites .category-item').forEach(item => {
+                    const site = item.querySelector('.category-input').value.trim();
+                    if (site) {
+                        excludedSites.push(site);
+                    }
+                });
+                this.settings.excludedSites = excludedSites;
+
+                // Save to storage
+                await chrome.storage.local.set({ settings: this.settings });
+                this.showNotification('Settings saved successfully!', 'success');
+            }
+
+            async exportData() {
+                try {
+                    const data = await chrome.storage.local.get(['timeData', 'dailyData', 'hourlyData', 'weeklyData', 'settings']);
+                    
+                    const exportData = {
+                        ...data,
+                        exportDate: new Date().toISOString(),
+                        version: '2.0.0'
+                    };
+                    
+                    const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+                        type: 'application/json'
+                    });
+                    
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `timetracker-data-${new Date().toISOString().split('T')[0]}.json`;
+                    a.click();
+                    
+                    URL.revokeObjectURL(url);
+                    this.showNotification('Data exported successfully!', 'success');
+                } catch (error) {
+                    this.showNotification('Failed to export data', 'error');
+                }
+            }
+
+            async importData(file) {
+                if (!file) return;
+                
+                try {
+                    const text = await file.text();
+                    const data = JSON.parse(text);
+                    
+                    // Validate data structure
+                    if (!data.version || !data.timeData) {
+                        throw new Error('Invalid data format');
+                    }
+                    
+                    // Import data
+                    await chrome.storage.local.set({
+                        timeData: data.timeData || {},
+                        dailyData: data.dailyData || {},
+                        hourlyData: data.hourlyData || {},
+                        weeklyData: data.weeklyData || {},
+                        settings: { ...this.settings, ...data.settings }
+                    });
+                    
+                    await this.loadSettings();
+                    this.renderSettings();
+                    this.showNotification('Data imported successfully!', 'success');
+                } catch (error) {
+                    this.showNotification('Failed to import data: ' + error.message, 'error');
+                }
+            }
+
+            async resetData() {
+                if (!confirm('Are you sure you want to reset all data? This action cannot be undone.')) {
+                    return;
+                }
+                
+                try {
+                    await chrome.storage.local.clear();
+                    await this.loadSettings();
+                    this.renderSettings();
+                    this.showNotification('All data has been reset!', 'success');
+                } catch (error) {
+                    this.showNotification('Failed to reset data', 'error');
+                }
+            }
+
+            showNotification(message, type = 'success') {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.className = `notification ${type}`;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Initialize settings manager
+        document.addEventListener('DOMContentLoaded', () => {
+            new SettingsManager();
+        });
+    </script>
+</body>
+</html>

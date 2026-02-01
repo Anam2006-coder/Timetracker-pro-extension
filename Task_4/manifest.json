@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "TimeTracker Pro - Productivity Analytics",
+  "version": "2.0.0",
+  "description": "Advanced time tracking extension with dark theme dashboard and comprehensive productivity analytics",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "alarms",
+    "background",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:3001/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TimeTracker Pro"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard.html", "dashboard-simple.html", "dashboard-basic.html", "dashboard-working.html", "dashboard-final.html", "dashboard-simple-html.html", "dashboard-real-data.html", "dashboard-from-popup.html", "test-storage.html", "settings.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TimeTracker Pro - Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            padding: 20px;
+        }
+        .icon-preview {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #444;
+            margin: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>TimeTracker Pro - Icon Generator</h1>
+    <p>This page generates simple icons for the extension. Click "Generate Icons" to create them.</p>
+    
+    <div id="iconPreviews"></div>
+    
+    <button onclick="generateIcons()">Generate Icons</button>
+    <button onclick="downloadIcons()">Download All Icons</button>
+    
+    <div id="instructions" style="margin-top: 20px; display: none;">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Click "Download All Icons" to save each icon</li>
+            <li>Save them as icon16.png, icon32.png, icon48.png, icon128.png in the icons/ folder</li>
+            <li>Update manifest.json to include the icon references</li>
+            <li>Reload the extension</li>
+        </ol>
+    </div>
+
+    <script>
+        const sizes = [16, 32, 48, 128];
+        const canvases = {};
+
+        function generateIcons() {
+            const container = document.getElementById('iconPreviews');
+            container.innerHTML = '';
+
+            sizes.forEach(size => {
+                const preview = document.createElement('div');
+                preview.className = 'icon-preview';
+                
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                canvas.id = `icon${size}`;
+                canvases[size] = canvas;
+                
+                const ctx = canvas.getContext('2d');
+                
+                // Create gradient background
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#4CAF50');
+                gradient.addColorStop(1, '#45a049');
+                
+                // Draw background with rounded corners
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.roundRect(0, 0, size, size, size * 0.2);
+                ctx.fill();
+                
+                // Draw clock icon
+                ctx.fillStyle = 'white';
+                ctx.globalAlpha = 0.9;
+                
+                // Clock circle
+                ctx.beginPath();
+                ctx.arc(size * 0.5, size * 0.35, size * 0.15, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                // Clock hands (simple lines)
+                ctx.strokeStyle = '#4CAF50';
+                ctx.lineWidth = size * 0.02;
+                ctx.beginPath();
+                ctx.moveTo(size * 0.5, size * 0.35);
+                ctx.lineTo(size * 0.5, size * 0.25);
+                ctx.moveTo(size * 0.5, size * 0.35);
+                ctx.lineTo(size * 0.6, size * 0.35);
+                ctx.stroke();
+                
+                // Progress bars
+                ctx.globalAlpha = 0.8;
+                ctx.fillStyle = 'white';
+                ctx.fillRect(size * 0.25, size * 0.55, size * 0.5, size * 0.08);
+                
+                ctx.globalAlpha = 0.6;
+                ctx.fillRect(size * 0.3, size * 0.7, size * 0.4, size * 0.06);
+                
+                ctx.globalAlpha = 0.4;
+                ctx.fillRect(size * 0.35, size * 0.82, size * 0.3, size * 0.06);
+                
+                const label = document.createElement('div');
+                label.textContent = `${size}x${size}`;
+                
+                preview.appendChild(canvas);
+                preview.appendChild(label);
+                container.appendChild(preview);
+            });
+            
+            document.getElementById('instructions').style.display = 'block';
+        }
+
+        function downloadIcons() {
+            sizes.forEach(size => {
+                const canvas = canvases[size];
+                if (canvas) {
+                    const link = document.createElement('a');
+                    link.download = `icon${size}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                }
+            });
+        }
+
+        // Polyfill for roundRect if not available
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+
+        // Auto-generate icons on page load
+        window.onload = generateIcons;
+    </script>
+</body>
+</html>
